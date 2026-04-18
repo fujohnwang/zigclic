@@ -5,13 +5,17 @@ APP_NAME="zigcli"
 VERSION="0.1.0"
 OUT_DIR="dist"
 
+# target format: <arch>-<os>[.os_ver]-<abi>[.abi_ver]
+# Windows: .win7 / .win10 / .win11 etc.
+# macOS:   .12.0.0 (Monterey) / .13.0.0 (Ventura) / .14.0.0 (Sonoma)
+# Linux:   glibc version after abi, e.g. gnu.2.17 (CentOS 7+)
 targets=(
-    "x86_64-linux-gnu"
-    "aarch64-linux-gnu"
-    "x86_64-windows-gnu"
-    "aarch64-windows-gnu"
-    "x86_64-macos-none"
-    "aarch64-macos-none"
+    "x86_64-linux-gnu.2.17"
+    "aarch64-linux-gnu.2.17"
+    "x86_64-windows.win7-gnu"
+    "aarch64-windows.win10-gnu"
+    "x86_64-macos.12.0.0-none"
+    "aarch64-macos.12.0.0-none"
 )
 
 echo "Building ${APP_NAME} v${VERSION} for all platforms..."
