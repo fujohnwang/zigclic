@@ -19,7 +19,7 @@ targets=(
 )
 
 echo "Building ${APP_NAME} v${VERSION} for all platforms..."
-rm -rf "${OUT_DIR}"
+rm -rf "${OUT_DIR}" 2>/dev/null || { chmod -R u+rwx "${OUT_DIR}" && rm -rf "${OUT_DIR}"; }
 mkdir -p "${OUT_DIR}"
 
 for target in "${targets[@]}"; do
